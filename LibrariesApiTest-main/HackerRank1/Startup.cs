@@ -27,7 +27,9 @@ namespace LibraryService.WebAPI
             services.AddTransient<ILibrariesService,  LibrariesService>();
             services.AddTransient<IBooksService,  BooksService>();
 
-            services.AddDbContext<LibraryContext>(options => options.UseInMemoryDatabase("librarydb"));
+            var connectionString = Configuration.GetConnectionString("DefaultConnection");
+            services.AddDbContext<LibraryContext>(options => 
+                options.UseNpgsql(connectionString));
             services.AddControllers();
 
             // Add Swagger generation
@@ -43,8 +45,10 @@ namespace LibraryService.WebAPI
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, LibraryContext context)
         {
+            context.Database.EnsureCreated();
+
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
