@@ -1,11 +1,11 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Threading.Tasks;
+using LibraryService.WebAPI.Application.DTOs;
+using LibraryService.WebAPI.Application.Interfaces;
+using LibraryService.WebAPI.Application.Mapping;
 using Microsoft.AspNetCore.Mvc;
-using LibraryService.WebAPI.Data;
-using LibraryService.WebAPI.Services;
-using System;
 
-namespace LibraryService.WebAPI.Controllers
+namespace LibraryService.WebAPI.Presentation.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
@@ -22,7 +22,8 @@ namespace LibraryService.WebAPI.Controllers
         public async Task<IActionResult> GetAll()
         {
             var libraries = await _librariesService.Get(null);
-            return Ok(libraries);
+            var forms = libraries.Select(LibraryMapper.ToForm);
+            return Ok(forms);
         }
 
         [HttpGet("{libraryId}")]
@@ -31,23 +32,26 @@ namespace LibraryService.WebAPI.Controllers
             var library = (await _librariesService.Get(new[] { libraryId })).FirstOrDefault();
             if (library == null)
                 return NotFound();
-            return Ok(library);
+            return Ok(LibraryMapper.ToForm(library));
         }
 
         [HttpPost]
-        public async Task<IActionResult> Add(Library l)
+        public async Task<IActionResult> Add(LibraryForm form)
         {
-            await _librariesService.Add(l);
-            return Ok(l);
+            var library = LibraryMapper.ToEntity(form);
+            await _librariesService.Add(library);
+            return Ok(LibraryMapper.ToForm(library));
         }
 
         [HttpPut("{libraryId}")]
-        public async Task<IActionResult> Update(int libraryId, Library library)
+        public async Task<IActionResult> Update(int libraryId, LibraryForm form)
         {
             var existingLibrary = (await _librariesService.Get(new[] { libraryId })).FirstOrDefault();
             if (existingLibrary == null)
                 return NotFound();
 
+            var library = LibraryMapper.ToEntity(form);
+            library.Id = libraryId;
             await _librariesService.Update(library);
             return NoContent();
         }

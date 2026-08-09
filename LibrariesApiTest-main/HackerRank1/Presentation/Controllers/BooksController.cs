@@ -1,10 +1,7 @@
-﻿using System.Linq;
-using System.Threading.Tasks;
+using LibraryService.WebAPI.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using LibraryService.WebAPI.Data;
-using LibraryService.WebAPI.Services;
 
-namespace LibraryService.WebAPI.Controllers
+namespace LibraryService.WebAPI.Presentation.Controllers
 {
     [ApiController]
     [Route("api/libraries/{libraryId}/[controller]")]
