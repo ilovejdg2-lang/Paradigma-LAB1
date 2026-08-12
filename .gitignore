@@ -15,15 +15,7 @@ obj/
 # Visual Studio Code
 .vscode/
 
-# Cursor IDE
-.cursor/
-
-# OpenSpec local planning artifacts
-openspec/
-
 # NuGet packages (if you store them locally)
-*.nupkg
-packages/
 
 # OS-specific
 .DS_Store
