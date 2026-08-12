@@ -1,7 +1,3 @@
-# Cursor / OpenSpec local tooling
-.cursor/
-openspec/
-
 # Build outputs
 bin/
 obj/
