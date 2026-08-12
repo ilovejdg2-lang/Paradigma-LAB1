@@ -1,3 +1,7 @@
+# Cursor / OpenSpec local tooling
+.cursor/
+openspec/
+
 # Build outputs
 bin/
 obj/
@@ -38,4 +42,3 @@ appsettings.*.local.json
 # Sensitive configuration files
 appsettings.json
 appsettings.Development.json
-
