@@ -15,6 +15,12 @@ obj/
 # Visual Studio Code
 .vscode/
 
+# Cursor IDE
+.cursor/
+
+# OpenSpec local planning artifacts
+openspec/
+
 # NuGet packages (if you store them locally)
 *.nupkg
 packages/
@@ -38,4 +44,3 @@ appsettings.*.local.json
 # Sensitive configuration files
 appsettings.json
 appsettings.Development.json
-
